@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN SYSTEM - Toán Lớp 5 E-Learning
+   Phong cách: Thân thiện trẻ em, màu sáng, bo góc tròn, vui nhộn
+   ============================================================ */
+
+/* === BIẾN MÀU SẮC CHÍNH === */
+:root {
+  /* Nền và chữ */
+  --background: #f0f9ff;
+  --foreground: #1e293b;
+  --card-bg: #ffffff;
+
+  /* Bảng màu chính - Sky Blue (chủ đạo) */
+  --primary: #0ea5e9;
+  --primary-light: #7dd3fc;
+  --primary-dark: #0284c7;
+  --primary-glow: rgba(14, 165, 233, 0.15);
+
+  /* Bảng màu phụ - Amber/Vàng (điểm nhấn, huy hiệu) */
+  --accent: #f59e0b;
+  --accent-light: #fcd34d;
+  --accent-dark: #d97706;
+
+  /* Màu trạng thái */
+  --success: #10b981;
+  --success-light: #6ee7b7;
+  --error: #ef4444;
+  --error-light: #fca5a5;
+  --warning: #f59e0b;
+
+  /* Sidebar */
+  --sidebar-bg: #ffffff;
+  --sidebar-hover: #f0f9ff;
+  --sidebar-active: #e0f2fe;
+  --sidebar-width: 260px;
+
+  /* Header */
+  --header-height: 64px;
+
+  /* Bo góc tròn dành cho trẻ em (mềm mại, thân thiện) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Bóng đổ mềm */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 20px var(--primary-glow);
+}
+
+/* === THEME TAILWIND CSS === */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --font-sans: "Outfit", "Inter", system-ui, sans-serif;
+}
+
+/* === GLOBAL STYLES === */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Outfit", "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* === SCROLLBAR TÙY CHỈNH (đẹp hơn cho trẻ em) === */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-light);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* === ANIMATION KEYFRAMES === */
+
+/* Hiệu ứng nảy nhẹ (dùng cho nút bấm, huy hiệu) */
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Hiệu ứng lấp lánh (dùng cho điểm số, huy hiệu mới) */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Hiệu ứng mở rộng từ trung tâm (dùng cho progress bar) */
+@keyframes grow-width {
+  from { width: 0%; }
+}
+
+/* Hiệu ứng xoay nhẹ (dùng cho loading) */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Hiệu ứng xuất hiện mờ dần */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === UTILITY CLASSES === */
+
+.animate-bounce-soft {
+  animation: bounce-soft 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.5) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+.animate-grow-width {
+  animation: grow-width 1s ease-out forwards;
+}
+
+/* Thẻ card chính - Bo tròn, bóng đổ, hover mượt */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Nút bấm chính */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 12px 28px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Gradient text cho tiêu đề nổi bật */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), #6366f1, var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass effect (hiệu ứng kính mờ) */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}

@@ -1,0 +1,25 @@
+# render.yaml - Render Blueprint Specification
+#
+# Sử dụng file này để tự động cấu hình và deploy Web Service lên Render.
+# Trong Render Dashboard, chọn "Blueprints" -> "New Blueprint Instance" -> Kết nối repo.
+
+services:
+  - type: web
+    name: toan5-backend
+    runtime: python
+    # Lựa chọn khu vực Singapore (singapore) để có độ trễ kết nối từ Việt Nam thấp nhất
+    region: singapore
+    plan: free # Sử dụng gói Free Tier
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: DATABASE_URL
+        sync: false # Sẽ nhập thủ công trên Render Dashboard (PostgreSQL kết nối Supabase)
+      - key: SUPABASE_URL
+        sync: false # Sẽ nhập thủ công trên Render Dashboard
+      - key: SUPABASE_KEY
+        sync: false # Sẽ nhập thủ công trên Render Dashboard
+      - key: ALLOWED_ORIGINS
+        value: http://localhost:3000,https://webtoan.vercel.app # Thay đổi tên miền Frontend của bé khi deploy
